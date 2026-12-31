@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<title>SPORTS WORLD</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080b14;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #101728;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 2px solid #00d9ff;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #00d9ff;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav button, .category {
+  background: #18243a;
+  border: 1px solid #263b5c;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+nav button:hover, .category:hover {
+  background: #007dff;
+}
+
+.container {
+  padding: 22px;
+}
+
+.hero {
+  background: linear-gradient(120deg,#09264c,#101728,#102e35);
+  padding: 35px 22px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  color: #00d9ff;
+  margin-bottom: 12px;
+}
+
+.search {
+  width: 100%;
+  padding: 15px;
+  background: #121c2d;
+  color: white;
+  border: 1px solid #304361;
+  border-radius: 9px;
+  margin: 20px 0;
+  font-size: 16px;
+}
+
+.section-title {
+  margin: 25px 0 15px;
+  color: #00d9ff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 14px;
+}
+
+.card {
+  background: #111b2b;
+  border: 1px solid #263c5a;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #00d9ff;
+}
+
+.card .emoji {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #aab8ca;
+  font-size: 12px;
+}
+
+.card button {
+  margin-top: 12px;
+  padding: 9px 15px;
+  background: #007dff;
+  border: 0;
+  color: white;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+#results {
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8293aa;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌎 SPORTS WORLD</div>
+
+  <nav>
+    <button onclick="showSection('home')">Início</button>
+    <button onclick="showSection('tv')">TV</button>
+    <button onclick="showSection('sports')">Esportes</button>
+    <button onclick="showSection('movies')">Filmes</button>
+    <button onclick="showSection('series')">Séries</button>
+    <button onclick="showSection('schedule')">Agenda</button>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>SPORTS WORLD</h1>
+  <h2>O mundo inteiro em uma plataforma.</h2>
+  <p>Esportes, televisão, filmes e séries em um só lugar.</p>
+</section>
+
+<input
+  class="search"
+  id="search"
+  placeholder="🔎 Pesquisar canais, esportes, filmes e séries..."
+  oninput="searchContent()"
+>
+
+<div id="results">
+
+<section id="home">
+  <h2 class="section-title">Explore o SPORTS WORLD</h2>
+  <div class="grid">
+    <div class="card" onclick="showSection('tv')">
+      <div class="emoji">📺</div>
+      <h3>Televisão</h3>
+      <p>Canais de vários países</p>
+    </div>
+
+    <div class="card" onclick="showSection('sports')">
+      <div class="emoji">⚽</div>
+      <h3>Esportes</h3>
+      <p>Competições mundiais</p>
+    </div>
+
+    <div class="card" onclick="showSection('movies')">
+      <div class="emoji">🎬</div>
+      <h3>Filmes</h3>
+      <p>Catálogo de cinema</p>
+    </div>
+
+    <div class="card" onclick="showSection('series')">
+      <div class="emoji">🍿</div>
+      <h3>Séries</h3>
+      <p>Catálogo de séries</p>
+    </div>
+  </div>
+</section>
+
+<section id="tv" hidden>
+  <h2 class="section-title">📺 Televisão mundial</h2>
+  <div class="grid" id="tvGrid"></div>
+</section>
+
+<section id="sports" hidden>
+  <h2 class="section-title">🏆 Esportes mundiais</h2>
+  <div class="grid" id="sportsGrid"></div>
+</section>
+
+<section id="movies" hidden>
+  <h2 class="section-title">🎬 Filmes</h2>
+  <div class="grid" id="moviesGrid"></div>
+</section>
+
+<section id="series" hidden>
+  <h2 class="section-title">🍿 Séries</h2>
+  <div class="grid" id="seriesGrid"></div>
+</section>
+
+<section id="schedule" hidden>
+  <h2 class="section-title">📅 Agenda esportiva</h2>
+  <p>Consulte a programação e os horários das competições.</p>
+  <div class="grid" id="scheduleGrid"></div>
+</section>
+
+</div>
+</main>
+
+<footer>
+SPORTS WORLD © 2026
+<br>
+Entretenimento e esportes em uma única plataforma.
+</footer>
+
+<script>
+const channels = [
+  ["🌍","Canais internacionais","Todos os idiomas"],
+  ["🇧🇷","Brasil","Português"],
+  ["🇺🇸","Estados Unidos","Inglês"],
+  ["🇬🇧","Reino Unido","Inglês"],
+  ["🇪🇸","Espanha","Espanhol"],
+  ["🇫🇷","França","Francês"],
+  ["🇩🇪","Alemanha","Alemão"],
+  ["🇮🇹","Itália","Italiano"],
+  ["🇵🇹","Portugal","Português"],
+  ["🇯🇵","Japão","Japonês"],
+  ["🌐","Outros países","Multilíngue"]
+];
+
+const sports = [
+  ["⚽","Futebol mundial","Clubes e seleções"],
+  ["🏀","Basquete","NBA e competições mundiais"],
+  ["🏈","NFL","Futebol americano"],
+  ["⚾","MLB","Beisebol"],
+  ["🎾","Tênis","Grand Slams e circuitos"],
+  ["🏎️","Automobilismo","F1 e outras categorias"],
+  ["🥊","Lutas","Boxe e MMA"],
+  ["🏐","Vôlei","Competições internacionais"],
+  ["🏉","Rugby","Competições mundiais"],
+  ["🏏","Críquete","Competições internacionais"]
+];
+
+const movies = [
+  ["🎬","Ação","Filmes de ação"],
+  ["😂","Comédia","Filmes de comédia"],
+  ["👻","Terror","Filmes de terror"],
+  ["🚀","Ficção científica","Ficção e fantasia"],
+  ["❤️","Romance","Filmes românticos"],
+  ["🎭","Drama","Filmes dramáticos"],
+  ["🕵️","Suspense","Mistério e investigação"],
+  ["🌍","Documentários","História e natureza"]
+];
+
+const series = [
+  ["🔥","Ação","Séries de ação"],
+  ["🕵️","Investigação","Policiais e mistério"],
+  ["😂","Comédia","Séries de comédia"],
+  ["👽","Ficção científica","Universos e fantasia"],
+  ["🎭","Drama","Séries dramáticas"],
+  ["📚","Documentários","Séries documentais"]
+];
+
+const schedules = [
+  ["⚽","Futebol","Programação de partidas"],
+  ["🏀","Basquete","Programação de partidas"],
+  ["🏈","NFL","Calendário de jogos"],
+  ["⚾","MLB","Calendário de jogos"]
+];
+
+function createCards(items, target) {
+  document.getElementById(target).innerHTML = items.map(item => `
+    <div class="card">
+      <div class="emoji">${item[0]}</div>
+      <h3>${item[1]}</h3>
+      <p>${item[2]}</p>
+      <button onclick="alert('A fonte de conteúdo será configurada nesta etapa.')">
+        Explorar
+      </button>
+    </div>
+  `).join("");
+}
+
+function showSection(section) {
+  document.querySelectorAll("main section").forEach(el => {
+    el.hidden = el.id !== section;
+  });
+  document.getElementById("search").value = "";
+}
+
+function searchContent() {
+  const term = document.getElementById("search").value.toLowerCase();
+  const sections = document.querySelectorAll("#results section");
+
+  sections.forEach(section => {
+    section.hidden = false;
+    const cards = section.querySelectorAll(".card");
+    let found = 0;
+
+    cards.forEach(card => {
+      const match = card.innerText.toLowerCase().includes(term);
+      card.style.display = match ? "" : "none";
+      if (match) found++;
+    });
+
+    if (term && section.id !== "home") {
+      section.hidden = found === 0;
+    } else if (term && section.id === "home") {
+      section.hidden = true;
+    }
+  });
+}
+
+createCards(channels,"tvGrid");
+createCards(sports,"sportsGrid");
+createCards(movies,"moviesGrid");
+createCards(series,"seriesGrid");
+createCards(schedules,"scheduleGrid");
+</script>
+
+</body>
+</html>
