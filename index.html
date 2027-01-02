@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="SPORTS WORLD - sua central de entretenimento e esportes.">
+<title>SPORTS WORLD</title>
+
+<style>
+:root {
+  --bg: #080b12;
+  --panel: #111827;
+  --panel2: #182235;
+  --green: #00e676;
+  --text: #ffffff;
+  --muted: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,11,18,.96);
+  border-bottom: 1px solid #202b3c;
+  padding: 16px 5%;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav button {
+  background: transparent;
+  border: none;
+  color: white;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+nav button:hover,
+nav button.active {
+  color: var(--green);
+}
+
+.search {
+  background: var(--panel);
+  border: 1px solid #263247;
+  color: white;
+  border-radius: 20px;
+  padding: 12px 16px;
+  width: 210px;
+  outline: none;
+}
+
+.hero {
+  margin: 25px 5%;
+  padding: 55px 35px;
+  min-height: 250px;
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, #07130f 0%, #102b25 55%, #17243a 100%);
+  border: 1px solid #234337;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 52px);
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  color: #d1d5db;
+  max-width: 550px;
+  line-height: 1.6;
+}
+
+.hero button {
+  margin-top: 22px;
+  padding: 13px 24px;
+  background: var(--green);
+  color: #06120b;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+main {
+  padding: 10px 5% 50px;
+}
+
+.section {
+  margin: 35px 0;
+}
+
+.section h2 {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.section h2 span {
+  color: var(--green);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #202c40;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--green);
+}
+
+.card-content {
+  padding: 17px;
+}
+
+.card-icon {
+  height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 43px;
+  background: linear-gradient(135deg, #18283a, #10251f);
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 12px;
+  min-height: 30px;
+}
+
+.card button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px;
+  border: none;
+  border-radius: 7px;
+  background: #203b31;
+  color: var(--green);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: var(--green);
+  color: #06120b;
+}
+
+.filters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filters button {
+  background: var(--panel);
+  color: white;
+  border: 1px solid #263247;
+  border-radius: 20px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+  background: var(--green);
+  color: #06120b;
+}
+
+#empty {
+  color: var(--muted);
+  padding: 25px 0;
+}
+
+footer {
+  border-top: 1px solid #202b3c;
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+button:focus,
+input:focus,
+a:focus {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+@media(max-width:600px) {
+  .topbar {
+    justify-content: center;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .hero {
+    padding: 35px 22px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="logo">SPORTS <span>WORLD</span></div>
+
+    <nav>
+      <button class="active" onclick="showSection('inicio',this)">Início</button>
+      <button onclick="showSection('tv',this)">TV</button>
+      <button onclick="showSection('esportes',this)">Esportes</button>
+      <button onclick="showSection('filmes',this)">Filmes</button>
+      <button onclick="showSection('series',this)">Séries</button>
+      <button onclick="showSection('agenda',this)">Agenda</button>
+    </nav>
+
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="Pesquisar conteúdo..."
+      oninput="filterCards()"
+    >
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <h1>UM MUNDO DE <span>CONTEÚDO</span></h1>
+  <p>
+    Seus esportes, filmes, séries e canais favoritos
+    reunidos em uma única central de entretenimento.
+  </p>
+  <button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+    EXPLORAR CATÁLOGO
+  </button>
+</section>
+
+<main id="catalogo">
+
+  <section class="section" id="tv">
+    <h2>📺 TV <span>AO VIVO</span></h2>
+    <div class="grid">
+
+      <article class="card" data-category="tv" data-name="TV Brasil">
+        <div class="card-icon">🇧🇷</div>
+        <div class="card-content">
+          <h3>TV Brasil</h3>
+          <p>Canais brasileiros</p>
+          <button onclick="openService('https://www.gov.br/tvbrasil')">Explorar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="tv" data-name="Pluto TV">
+        <div class="card-icon">📡</div>
+        <div class="card-content">
+          <h3>Pluto TV</h3>
+          <p>Canais gratuitos</p>
+          <button onclick="openService('https://pluto.tv/br/')">Assistir</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="tv" data-name="Samsung TV Plus">
+        <div class="card-icon">📺</div>
+        <div class="card-content">
+          <h3>Samsung TV Plus</h3>
+          <p>Entretenimento gratuito</p>
+          <button onclick="openService('https://www.samsungtvplus.com/')">Explorar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="tv" data-name="YouTube">
+        <div class="card-icon">▶️</div>
+        <div class="card-content">
+          <h3>YouTube</h3>
+          <p>Canais e transmissões oficiais</p>
+          <button onclick="openService('https://www.youtube.com/live')">Assistir</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="esportes">
+    <h2>🏆 ESPORTES <span>MUNDIAIS</span></h2>
+
+    <div class="grid">
+
+      <article class="card" data-category="esportes" data-name="NBA">
+        <div class="card-icon">🏀</div>
+        <div class="card-content">
+          <h3>NBA</h3>
+          <p>Basquete americano</p>
+          <button onclick="openService('https://www.nba.com/watch')">Acessar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="esportes" data-name="NFL">
+        <div class="card-icon">🏈</div>
+        <div class="card-content">
+          <h3>NFL</h3>
+          <p>Futebol americano</p>
+          <button onclick="openService('https://www.nfl.com/')">Acessar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="esportes" data-name="MLB">
+        <div class="card-icon">⚾</div>
+        <div class="card-content">
+          <h3>MLB</h3>
+          <p>Beisebol americano</p>
+          <button onclick="openService('https://www.mlb.com/live-stream-games')">Acessar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="esportes" data-name="Futebol">
+        <div class="card-icon">⚽</div>
+        <div class="card-content">
+          <h3>Futebol</h3>
+          <p>Campeonatos mundiais</p>
+          <button onclick="openService('https://www.fifa.com/')">Explorar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="esportes" data-name="Fórmula 1">
+        <div class="card-icon">🏎️</div>
+        <div class="card-content">
+          <h3>Fórmula 1</h3>
+          <p>Automobilismo</p>
+          <button onclick="openService('https://www.formula1.com/')">Explorar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="esportes" data-name="UFC">
+        <div class="card-icon">🥊</div>
+        <div class="card-content">
+          <h3>UFC</h3>
+          <p>Artes marciais</p>
+          <button onclick="openService('https://www.ufc.com/')">Explorar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="esportes" data-name="Tênis">
+        <div class="card-icon">🎾</div>
+        <div class="card-content">
+          <h3>Tênis</h3>
+          <p>Grand Slams e circuitos</p>
+          <button onclick="openService('https://www.atptour.com/')">Explorar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="esportes" data-name="NHL">
+        <div class="card-icon">🏒</div>
+        <div class="card-content">
+          <h3>NHL</h3>
+          <p>Hóquei no gelo</p>
+          <button onclick="openService('https://www.nhl.com/')">Explorar</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="filmes">
+    <h2>🎬 FILMES <span>ONLINE</span></h2>
+    <div class="grid">
+
+      <article class="card" data-category="filmes" data-name="Filmes de ação">
+        <div class="card-icon">💥</div>
+        <div class="card-content">
+          <h3>Ação</h3>
+          <p>Filmes de ação e aventura</p>
+          <button onclick="openService('https://www.pluto.tv/br/')">Explorar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="filmes" data-name="Comédia">
+        <div class="card-icon">😂</div>
+        <div class="card-content">
+          <h3>Comédia</h3>
+          <p>Filmes para divertir</p>
+          <button onclick="openService('https://pluto.tv/br/')">Explorar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="filmes" data-name="Terror">
+        <div class="card-icon">👻</div>
+        <div class="card-content">
+          <h3>Terror</h3>
+          <p>Suspense e terror</p>
+          <button onclick="openService('https://pluto.tv/br/')">Explorar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="filmes" data-name="Documentários">
+        <div class="card-icon">🌎</div>
+        <div class="card-content">
+          <h3>Documentários</h3>
+          <p>História e conhecimento</p>
+          <button onclick="openService('https://www.youtube.com/')">Explorar</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="series">
+    <h2>📺 SÉRIES <span>E ENTRETENIMENTO</span></h2>
+    <div class="grid">
+
+      <article class="card" data-category="series" data-name="Séries internacionais">
+        <div class="card-icon">🌎</div>
+        <div class="card-content">
+          <h3>Internacionais</h3>
+          <p>Séries do mundo inteiro</p>
+          <button onclick="openService('https://www.pluto.tv/br/')">Explorar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="series" data-name="Séries brasileiras">
+        <div class="card-icon">🇧🇷</div>
+        <div class="card-content">
+          <h3>Brasileiras</h3>
+          <p>Produções nacionais</p>
+          <button onclick="openService('https://www.cultura.uol.com.br/')">Explorar</button>
+        </div>
+      </article>
+
+      <article class="card" data-category="series" data-name="Animes">
+        <div class="card-icon">🎌</div>
+        <div class="card-content">
+          <h3>Animes</h3>
+          <p>Animações japonesas</p>
+          <button onclick="openService('https://www.crunchyroll.com/')">Explorar</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="agenda">
+    <h2>📅 AGENDA <span>ESPORTIVA</span></h2>
+    <div class="card">
+      <div class="card-content">
+        <h3>Programação esportiva</h3>
+        <p>Consulte os calendários e horários oficiais das competições.</p>
+        <button onclick="openService('https://www.espn.com.br/')">
+          Consultar programação
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🔎 FILTRAR <span>CATÁLOGO</span></h2>
+    <div class="filters">
+      <button class="active" onclick="setFilter('todos',this)">Tudo</button>
+      <button onclick="setFilter('tv',this)">TV</button>
+      <button onclick="setFilter('esportes',this)">Esportes</button>
+      <button onclick="setFilter('filmes',this)">Filmes</button>
+      <button onclick="setFilter('series',this)">Séries</button>
+    </div>
+    <p id="empty" hidden>Nenhum conteúdo encontrado.</p>
+  </section>
+
+</main>
+
+<footer>
+  SPORTS WORLD © 2027 — SUA CENTRAL DE ENTRETENIMENTO
+  <br><br>
+  Conteúdos e transmissões sujeitos à disponibilidade dos serviços oficiais.
+</footer>
+
+<script>
+let currentFilter = "todos";
+
+function openService(url) {
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function setFilter(category, button) {
+  currentFilter = category;
+
+  document.querySelectorAll(".filters button")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+  filterCards();
+}
+
+function filterCards() {
+  const search = document.getElementById("search")
+    .value.toLowerCase().trim();
+
+  const cards = document.querySelectorAll(".card[data-category]");
+  let visible = 0;
+
+  cards.forEach(card => {
+    const category = card.dataset.category;
+    const name = card.dataset.name.toLowerCase();
+
+    const matchesCategory =
+      currentFilter === "todos" || category === currentFilter;
+
+    const matchesSearch = name.includes(search);
+    const show = matchesCategory && matchesSearch;
+
+    card.style.display = show ? "" : "none";
+
+    if (show) visible++;
+  });
+
+  document.getElementById("empty").hidden = visible !== 0;
+}
+
+function showSection(id, button) {
+  document.querySelectorAll("nav button")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+
+  const section = document.getElementById(id);
+
+  if (section) {
+    section.scrollIntoView({behavior:"smooth"});
+  }
+}
+
+// Navegação por teclado e controle remoto
+document.addEventListener("keydown", event => {
+  const keys = [
+    "ArrowUp",
+    "ArrowDown",
+    "ArrowLeft",
+    "ArrowRight"
+  ];
+
+  if (!keys.includes(event.key)) return;
+
+  const elements = Array.from(document.querySelectorAll(
+    'button:not([style*="display: none"]), input'
+  )).filter(el => el.offsetParent !== null);
+
+  const index = elements.indexOf(document.activeElement);
+
+  if (index < 0) {
+    elements[0]?.focus();
+    return;
+  }
+
+  const direction =
+    event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+
+  elements[(index + direction + elements.length) % elements.length]?.focus();
+});
+</script>
+
+</body>
+</html>
