@@ -262,9 +262,16 @@ a:focus {
   }
 }
 </style>
-</head>
+<link rel="manifest" href="./manifest.json"></head>
 
-<body>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error(error));
+  });
+}
+</script><body>
 
 <header>
   <div class="topbar">
